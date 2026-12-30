@@ -1,0 +1,13 @@
+// Copia este archivo como lib/firebase_options.dart y pon los datos de tu
+// proyecto de Firebase. La copia está en .gitignore.
+//
+// Consola de Firebase > Configuración del proyecto > General > Tus apps.
+// El appId es distinto para cada plataforma.
+import 'package:firebase_core/firebase_core.dart';
+
+const FirebaseOptions firebaseOptions = FirebaseOptions(
+  apiKey: 'TU_API_KEY',
+  appId: 'TU_APP_ID',
+  messagingSenderId: 'TU_MESSAGING_SENDER_ID',
+  projectId: 'TU_PROJECT_ID',
+);
