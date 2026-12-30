@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Mobile Bear Login: login animado en Flutter, con Rive y Firebase</title>
+  <desc id="d">Un oso se tapa los ojos detrás de un campo de contraseña, pero separa dos dedos y espía con un ojo.</desc>
+  <defs>
+    <clipPath id="marco"><rect width="1200" height="300" rx="24"/></clipPath>
+    <clipPath id="cabeza"><path d="M836 150C832 92 872 50 926 44L932 29L944 43L957 25L964 43L979 33L981 47C1034 54 1070 96 1066 154L1080 167L1064 174L1071 193L1054 193C1040 236 1000 256 950 256C900 256 858 236 846 195L829 194L838 176L822 166Z"/></clipPath>
+    <pattern id="trama" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="4.5" cy="4.5" r="2.5" fill="#A9692B"/></pattern>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; }
+    .p { animation: teclear 7s steps(1) infinite; }
+    .p2 { animation-delay: .35s } .p3 { animation-delay: .7s } .p4 { animation-delay: 1.05s } .p5 { animation-delay: 1.4s }
+    .ojo { animation: mirar 7s ease-in-out infinite; }
+    @keyframes teclear { 0%, 88% { opacity: 1 } 89%, 99% { opacity: 0 } }
+    @keyframes mirar { 0%, 40%, 100% { transform: translate(0, 0) } 48%, 78% { transform: translate(-6px, 5px) } }
+    @media (prefers-reduced-motion: reduce) { .p, .ojo { animation: none } }
+  </style>
+
+  <g clip-path="url(#marco)">
+    <rect width="1200" height="300" fill="#111111"/>
+    <path d="M742 0H1200V300H664Z" fill="#E0A458"/>
+
+    <!-- Sombra del oso en la pared, en trama de puntos -->
+    <path fill="url(#trama)" d="M884 300C870 200 880 96 960 66C980 20 1040 20 1056 56C1084 44 1146 34 1156 92C1196 132 1206 220 1210 300Z"/>
+
+    <!-- Cuerpo y orejas -->
+    <path fill="#4A2F1F" d="M796 300C800 236 850 206 950 206C1050 206 1100 236 1106 300Z"/>
+    <circle cx="862" cy="72" r="38" fill="#7A5136"/><circle cx="866" cy="76" r="20" fill="#C4825A"/>
+    <circle cx="1040" cy="74" r="38" fill="#5A3A26"/><circle cx="1036" cy="78" r="20" fill="#8F5A3C"/>
+
+    <!-- Cabeza con luz desde la izquierda -->
+    <g clip-path="url(#cabeza)">
+      <rect x="810" y="20" width="280" height="250" fill="#7A5136"/>
+      <path fill="#5A3A26" d="M1000 20C1050 100 1046 200 930 270H1100V20Z"/>
+      <path fill="#865A3D" d="M822 170C826 90 870 52 930 44C880 66 852 104 850 170Z"/>
+    </g>
+
+    <!-- Hocico -->
+    <ellipse cx="948" cy="200" rx="58" ry="40" fill="#E8CDA4"/>
+    <path fill="#C9A578" d="M984 169C1016 186 1012 226 962 239C940 242 920 238 908 229C966 236 996 208 984 169Z"/>
+    <path fill="#1E1511" d="M924 174C924 162 972 162 972 174C972 188 956 196 948 196C940 196 924 188 924 174Z"/>
+    <ellipse cx="937" cy="172" rx="7" ry="3" fill="#8A7466" transform="rotate(-12 937 172)"/>
+    <path fill="none" stroke="#1E1511" stroke-width="4" stroke-linecap="round" d="M948 196V205C942 217 926 216 920 207M948 205C954 213 966 214 974 206"/>
+
+    <!-- Ojo que espía -->
+    <ellipse cx="1004" cy="127" rx="25" ry="26" fill="#FBF3E4"/>
+    <g class="ojo"><circle cx="1003" cy="130" r="14" fill="#1E1511"/><circle cx="998" cy="124" r="4.5" fill="#FBF3E4"/></g>
+    <path fill="none" stroke="#2E1C12" stroke-width="7" stroke-linecap="round" d="M984 82C995 70 1016 71 1026 83"/>
+
+    <!-- Brazo y pata izquierda: tapa el ojo -->
+    <g stroke-linecap="round" fill="none">
+      <path stroke="#4A2F1F" stroke-width="60" d="M820 300C798 236 836 187 891 148"/>
+      <path stroke="#93674A" stroke-width="54" d="M818 300C796 236 834 186 890 146"/>
+    </g>
+    <g fill="#93674A" stroke="#4A2F1F" stroke-width="3">
+      <circle cx="868" cy="112" r="15"/><circle cx="890" cy="101" r="16"/><circle cx="914" cy="104" r="16"/><circle cx="932" cy="120" r="14"/>
+    </g>
+    <path fill="none" stroke="#4A2F1F" stroke-width="3" stroke-linecap="round" d="M939 132C938 152 924 164 906 168"/>
+    <ellipse cx="900" cy="134" rx="38" ry="28" fill="#93674A" transform="rotate(-8 900 134)"/>
+
+    <!-- Brazo y pata derecha: separa los dedos -->
+    <g stroke-linecap="round" fill="none">
+      <path stroke="#4A2F1F" stroke-width="54" d="M1088 300C1112 238 1072 200 1018 178"/>
+      <path stroke="#7A5136" stroke-width="48" d="M1090 300C1114 238 1074 200 1016 176"/>
+      <path stroke="#4A2F1F" stroke-width="27" d="M984 172L951 143M994 166L966 107M1020 166L1045 109M1034 174L1070 146"/>
+      <path stroke="#7A5136" stroke-width="22" d="M984 172L951 143M994 166L966 107M1020 166L1045 109M1034 174L1070 146"/>
+    </g>
+    <ellipse cx="1008" cy="172" rx="33" ry="20" fill="#7A5136"/>
+
+    <!-- Campo de contraseña -->
+    <rect x="786" y="242" width="336" height="48" rx="10" fill="#2E1C12"/>
+    <rect x="782" y="237" width="336" height="48" rx="10" fill="#FBF3E4"/>
+    <g fill="#2E1C12">
+      <circle class="p" cx="812" cy="261" r="8"/><circle class="p p2" cx="838" cy="261" r="8"/><circle class="p p3" cx="864" cy="261" r="8"/><circle class="p p4" cx="890" cy="261" r="8"/><circle class="p p5" cx="916" cy="261" r="8"/>
+    </g>
+    <rect x="934" y="247" width="4" height="28" fill="#C8622D"/>
+
+    <text x="60" y="112" font-size="82" font-weight="800" letter-spacing="-3" fill="#F5F5F7">Mobile Bear</text>
+    <text x="60" y="192" font-size="82" font-weight="800" letter-spacing="-3" fill="#E0A458">Login</text>
+    <text x="63" y="248" font-size="34" fill="#A1A1A6">En Flutter, con Rive y Firebase</text>
+  </g>
+</svg>
